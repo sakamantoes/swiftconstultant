@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #071b35;
+  --color-navy-light: #102b4e;
+  --color-gold: #c9a45c;
+  --color-gold-light: #ead9ae;
+  --color-paper: #f7f5f0;
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Manrope", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+}
+
+.display {
+  font-family: "Manrope", sans-serif;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes gold-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(201 164 92 / 34%), 0 12px 28px rgb(201 164 92 / 22%); }
+  50% { box-shadow: 0 0 0 8px rgb(201 164 92 / 0%), 0 16px 38px rgb(201 164 92 / 34%); }
+}
+
+@keyframes drift-glow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .55; }
+  50% { transform: translate3d(-18px, 14px, 0) scale(1.08); opacity: .85; }
+}
+
+@keyframes float-card {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.hero-scene-active {
+  animation: hero-zoom 8s ease-out both;
+}
+
+.hero-glow {
+  background: radial-gradient(ellipse, rgb(219 177 94 / 30%) 0%, rgb(219 177 94 / 0%) 68%);
+  animation: drift-glow 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-plan-card {
+  animation: float-card 6s ease-in-out infinite;
+}
+
+.flash-cta {
+  background-image: linear-gradient(110deg, #c9a45c 0%, #f0d995 48%, #c9a45c 100%);
+  background-size: 200% 100%;
+  animation: gold-breathe 3s ease-in-out infinite;
+  transition: background-position 500ms ease, transform 250ms ease, box-shadow 250ms ease;
+}
+
+.flash-cta:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px) scale(1.02);
+}
+
+.service-card {
+  box-shadow: 0 8px 24px rgb(7 27 53 / 5%);
+}
+
+.service-card:hover {
+  box-shadow: 0 20px 44px rgb(7 27 53 / 14%), 0 0 0 1px rgb(201 164 92 / 55%);
+}
+
+.destination-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, transparent 25%, rgb(255 255 255 / 16%) 48%, transparent 67%);
+  transform: translateX(-110%);
+  transition: transform 800ms ease;
+}
+
+.destination-card:hover::after {
+  transform: translateX(110%);
+}
+
+.hero-ribbon {
+  background: linear-gradient(90deg, rgb(7 27 53 / 72%), rgb(201 164 92 / 22%), rgb(7 27 53 / 72%));
+}
+
+.hero-image {
+  background-image: linear-gradient(180deg, rgb(7 27 53 / 2%), rgb(7 27 53 / 26%)),
+    url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=85");
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+  .hero-scene-active { animation: none; }
+  .hero-plan-card { animation: none; }
+}
