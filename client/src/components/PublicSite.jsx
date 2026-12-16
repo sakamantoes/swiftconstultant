@@ -58,9 +58,12 @@ function Photo({ id, alt, className = '' }) {
 
 function Brand({ dark = false }) {
   return (
-    <a className={`flex items-center gap-3 ${dark ? 'text-navy' : 'text-white'}`} href="/#home" aria-label="SwiftLux Consult home">
-      <span className="grid size-11 place-items-center rounded-full bg-gold text-lg font-bold text-navy">S</span>
-      <span className="leading-tight"><span className="display block text-sm font-extrabold tracking-[.15em]">SWIFTLUX</span><span className={`mt-1 block text-[9px] tracking-[.24em] ${dark ? 'text-navy/55' : 'text-white/65'}`}>CONSULT LTD</span></span>
+    <a className="flex items-center" href="/#home" aria-label="SwiftLux Consult home">
+      <img
+        className="h-14 w-auto max-w-[240px] object-contain border border-navy/10 bg-white p-2 shadow-sm shadow-navy/10 transition hover:shadow-lg hover:shadow-navy/20"
+        src="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/wrkzmho5vsh9agcz28l6"
+        alt="SwiftLux Consult Ltd"
+      />
     </a>
   );
 }
