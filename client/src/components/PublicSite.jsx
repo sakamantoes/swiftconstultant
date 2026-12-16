@@ -70,7 +70,7 @@ function Header() {
   const closeMenu = () => setMenuOpen(false);
   return (
     <>
-      <div className="hidden bg-navy py-2 text-center text-[10px] font-medium tracking-wide text-white/80 sm:block">Personal travel and visa guidance, built around your goals <span className="mx-2 text-gold">•</span> No sign-up required</div>
+      <div className="hidden bg-navy py-2 text-center text-[10px] font-medium tracking-wide text-white/80 sm:block">Personal travel and visa guidance, built around your goals </div>
       <header className="sticky top-0 z-30 border-b border-navy/10 bg-white/95 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10" aria-label="Main navigation">
           <Brand dark />
